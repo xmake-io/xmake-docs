@@ -40,7 +40,7 @@ add_requires("libwebp", {configs = {shared = true}})
 add_requires("libcurl", {configs = {shared = false}})
 ```
 
-Is it very cumbersome, if we use `add_requireconfs` to set the default configuration, it can be greatly simplified to the following configuration:
+It is very cumbersome, if we use `add_requireconfs` to set the default configuration, it can be greatly simplified to the following configuration:
 
 
 ```lua
