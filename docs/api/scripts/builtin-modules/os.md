@@ -381,33 +381,33 @@ Supports recursive creation of multi-level directories, automatically creating p
 
 ## os.touch
 
-- Create an empty file or update file timestamp
-
-#### Function Prototype
-
-::: tip API
-```lua
-os.touch(path: <string>, ...)
-```
-:::
-
-
-#### Parameter Description
-
-| Parameter | Description |
-|-----------|-------------|
-| path | File path |
-| ... | Variable arguments, can pass multiple file paths |
-
-#### Usage
-
-If the file doesn't exist, creates an empty file. If the file already exists, updates the file's modification time to the current time.
-
-Supports batch creation:
+Create a missing file or set its access/modification timestamps. The sandbox API accepts
+one path and an optional options table, rather than a list of paths:
 
 ```lua
-os.touch("file1.txt", "file2.txt", "file3.txt")
+os.touch("stamp.txt")
+os.touch("stamp.txt", {atime = 1700000000.25, mtime = 1700000000.75})
 ```
+
+`atime` and `mtime` are Unix timestamps in seconds. To update an existing file's timestamps,
+pass the desired values explicitly. For multiple files, call `os.touch` in a loop.
+The development version preserves fractional seconds where the OS and filesystem support them.
+
+## os.mtime <Badge type="tip" text="dev" /> {#os-mtime}
+
+Return a file's modification time as a Unix timestamp in seconds, or `0` when it cannot
+be queried. The development version includes the fractional part instead of truncating
+to whole seconds:
+
+```lua
+local modified = os.mtime("input.h")
+if modified > os.mtime("output.o") then
+    print("input is newer")
+end
+```
+
+The actual precision depends on the filesystem. Avoid exact fractional-equality assertions
+across platforms, and do not round timestamps before comparing dependencies.
 
 ## os.isdir
 

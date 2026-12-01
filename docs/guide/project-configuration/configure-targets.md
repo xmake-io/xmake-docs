@@ -552,3 +552,16 @@ target("old")
 - Target instance interfaces: [Target Instance API](/api/scripts/target-instance)
 - Built-in rules reference: [Built-in Rules](/api/description/builtin-rules)
 
+## Per-file language standards in vsxmake <Badge type="tip" text="dev" />
+
+File-specific language settings are also exported to vsxmake projects for editor support:
+
+```lua
+target("app")
+    set_kind("binary")
+    add_files("src/*.cpp")
+    add_files("src/new_feature.cpp", {languages = "c++20"})
+```
+
+The file-level setting overrides the target's default for that file. The generated
+Visual Studio project receives `LanguageStandard` or `LanguageStandard_C` as appropriate.

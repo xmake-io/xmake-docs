@@ -774,6 +774,23 @@ Hide dependencies from the commandline when building C++ modules, may reduce bui
 set_policy("build.c++.modules.hide_dependencies", true)
 ```
 
+## build.qt.automoc <Badge type="tip" text="dev" /> {#build-qt-automoc}
+
+Automatically select moc headers from a Qt target's `add_headerfiles` entries. Disabled by default.
+Selection follows source/header basename pairs and transitive local includes; package include
+trees are excluded. Explicit headers added with `add_files` remain supported.
+
+```lua
+target("app")
+    add_rules("qt.widgetapp")
+    set_policy("build.qt.automoc", true)
+    add_files("src/*.cpp")
+    add_headerfiles("src/*.h")
+    add_includedirs("src")
+```
+
+See [Qt examples](/examples/cpp/graphics/qt).
+
 ## build.c++.modules.two_phases <Badge type="tip" text="v3.0.5" />
 
 Enable two-phase compilation if supported, enabled by default.
@@ -832,6 +849,13 @@ Strip package libraries for installation, enabled by default.
 
 ```lua
 set_policy("install.strip_packagelibs", false)
+```
+
+In the development version, this policy also honors target-level settings. For example:
+
+```lua
+target("app")
+    set_policy("install.strip_packagelibs", false)
 ```
 
 ## platform.longpaths <Badge type="tip" text="v2.6.9" />
@@ -947,6 +971,24 @@ Enable C/C++ package build cache, disabled by default.
 ```lua
 set_policy("package.build.ccache", true)
 ```
+
+## test.respect_default <Badge type="tip" text="dev" /> {#test-respect-default}
+
+Make a target's `set_default(false)` also exclude its tests from a plain `xmake test`.
+Disabled by default, preserving the existing target-selection behavior. An explicit
+`add_tests(..., {default = true/false})` takes precedence.
+
+```lua
+set_policy("test.respect_default", true)
+target("slow_tests")
+    set_kind("binary")
+    set_default(false)
+    add_files("tests/slow.cpp")
+    add_tests("default")
+```
+
+Use `xmake test -a`/`--all`, an explicit test name, or `--group` to include non-default tests.
+See [Run tests](/guide/basic-commands/run-tests#default-test-selection).
 
 ## test.stop_on_first_failure <Badge type="tip" text="v2.8.5" />
 

@@ -379,33 +379,30 @@ os.mkdir("$(tmpdir)/test", "$(builddir)/inc")
 
 ## os.touch
 
-- 创建空文件或更新文件时间戳
-
-#### 函数原型
-
-::: tip API
-```lua
-os.touch(path: <string>, ...)
-```
-:::
-
-
-#### 参数说明
-
-| 参数 | 描述 |
-|------|------|
-| path | 文件路径 |
-| ... | 可变参数，可传递多个文件路径 |
-
-#### 用法说明
-
-如果文件不存在，则创建一个空文件。如果文件已存在，则更新文件的修改时间为当前时间。
-
-支持批量创建：
+创建不存在的文件，或设置文件的访问、修改时间。沙盒 API 接收一个路径和可选的配置表，
+不接收多个文件路径：
 
 ```lua
-os.touch("file1.txt", "file2.txt", "file3.txt")
+os.touch("stamp.txt")
+os.touch("stamp.txt", {atime = 1700000000.25, mtime = 1700000000.75})
 ```
+
+`atime`、`mtime` 是以秒为单位的 Unix 时间戳。更新已有文件的时间戳时，应显式传入需要的值；
+处理多个文件时循环调用 `os.touch`。开发版会在操作系统和文件系统支持时保留小数秒。
+
+## os.mtime <Badge type="tip" text="dev" /> {#os-mtime}
+
+返回以秒为单位的文件修改时间，无法查询时返回 `0`。开发版会保留小数部分，不再截断到整秒：
+
+```lua
+local modified = os.mtime("input.h")
+if modified > os.mtime("output.o") then
+    print("input is newer")
+end
+```
+
+实际精度取决于文件系统。跨平台测试不宜对小数时间戳作严格相等断言，
+比较构建依赖时也不应先将时间戳取整。
 
 ## os.isdir
 

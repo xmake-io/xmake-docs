@@ -1,5 +1,22 @@
 export const posts = [
   {
+    "title": "Xmake v3.1.3 Release Preview, Qt/QML Compilation and C# Assembly Support",
+    "url": "/posts/xmake-update-v3.1.3",
+    "date": {
+      "time": 1796126400000,
+      "string": "December 1, 2026"
+    },
+    "author": "Ruki",
+    "tags": [
+      "xmake",
+      "qt",
+      "qml",
+      "csharp",
+      "modules"
+    ],
+    "excerpt": "<p>Xmake v3.1.3 adds QML AOT and type compilation, automatic moc header detection,\nexternal C# assembly references, and default test selection.</p>\n<p>This version also improves incremental builds for C++ modules and Verilator, fixes\npackage-installation hangs, and adds subsecond file timestamps.</p>\n<p>The new <code>qt_add_qml_module</code> helper adds QML files and resources to a Qt Quick application:</p>\n"
+  },
+  {
     "title": "Xmake v3.1.2 Released, Incremental Build Improvements and Inno Setup Packaging",
     "url": "/posts/xmake-update-v3.1.2",
     "date": {

@@ -237,3 +237,108 @@ Qt6 的包现已支持，可同时使用 Qt5 和 Qt6 包。
 ### 来自 vcpkg/conan 的 Qt 包
 
 暂时还没时间支持，请尽量使用上面的方式集成 Qt SDK。
+
+## 自动检测 moc 头文件 <Badge type="tip" text="dev" />
+
+在 Qt 目标上启用 `build.qt.automoc`，即可从 `add_headerfiles` 声明的头文件中自动选择 moc 输入：
+
+```lua
+target("widgets")
+    add_rules("qt.widgetapp")
+    set_policy("build.qt.automoc", true)
+    add_files("src/*.cpp")
+    add_headerfiles("src/*.h")
+    add_includedirs("src")
+```
+
+该策略默认关闭。它识别 `Q_OBJECT`、`Q_GADGET`、命名空间相关宏，以及通过
+`add_values("qt.moc.macros", "MY_QOBJECT")` 配置的自定义宏。
+头文件通过同名源文件或可达的本地 `#include` 关系选入，支持间接包含；不会递归扫描包的头文件树。
+原有的 `add_files("src/widget.h")` 显式 moc 配置仍然有效。
+
+## QML 模块与 AOT 编译 <Badge type="tip" text="dev" /> {#qml-modules-and-aot-compilation}
+
+`qt_add_qml_module` 统一添加 QML 源码与资源，集成 `qmlcachegen`、可选的 `qmltc` 类型编译和 AOT 统计。
+这些功能目前位于开发版中，下面的配置需要安装带有对应工具的 Qt 6 SDK。
+
+一个简单工程包含 `xmake.lua`、`main.cpp` 和 `Main.qml`：
+
+```lua
+add_rules("mode.debug", "mode.release")
+includes("@builtin/qt")
+
+target("qmlapp")
+    add_rules("qt.quickapp")
+    add_files("main.cpp")
+    qt_add_qml_module("*.qml", {uri = "MyApp", version = "1.0"})
+```
+
+```cpp
+// main.cpp
+#include <QGuiApplication>
+#include <QQmlApplicationEngine>
+#include <QUrl>
+
+int main(int argc, char *argv[]) {
+    QGuiApplication app(argc, argv);
+    QQmlApplicationEngine engine;
+    engine.load(QUrl("qrc:/qt/qml/MyApp/Main.qml"));
+    if (engine.rootObjects().isEmpty()) {
+        return 1;
+    }
+    return app.exec();
+}
+```
+
+```qml
+// Main.qml
+import QtQuick
+import QtQuick.Window
+
+Window {
+    width: 640
+    height: 480
+    visible: true
+    title: "Xmake QML"
+}
+```
+
+```sh
+xmake f --qt=/path/to/Qt/6.x/your-kit
+xmake
+xmake run qmlapp
+```
+
+`cachegen` 默认开启，需要 Qt >= 6.2 和 `qmlcachegen`。设置 `{type_compiler = true}`
+可启用 QML 类型编译，需要 Qt >= 6.4 和 `qmltc`。模块需要的 `qmldir` 文件会自动生成。
+
+| 选项 | 默认值 | 含义 |
+| --- | --- | --- |
+| `uri` | 目标名 | QML 模块 URI；`My.App` 对应 `/qt/qml/My/App/` |
+| `version` | `"1.0"` | 模块版本，`qmldir` 使用主、次版本号 |
+| `cachegen` | `true` | 生成并编译 QML 缓存 C++ 源文件 |
+| `only_bytecode` | `false` | 工具支持时使用 `qmlcachegen --only-bytecode` |
+| `type_compiler` | `false` | 使用 `qmltc` 编译 `.qml` 文件 |
+| `namespace` | 根据 URI 生成 | qmltc 的 C++ 命名空间；`""` 表示不传 `--namespace` |
+| `discard` | `false` | 不将 QML 源文件内容打包到资源中，需要开启 `cachegen` |
+| `aot_stats` | 自动检测 | `true` 要求支持统计；`false` 禁用统计 |
+| `import` | 无 | 额外的 QML 导入目录，相对于声明目标的脚本目录 |
+
+例如，将模块声明替换为：
+
+```lua
+qt_add_qml_module("*.qml", "*.js", "assets/*.svg", {
+    uri = "MyApp",
+    type_compiler = true,
+    namespace = "MyAppTypes",
+    aot_stats = true
+})
+```
+
+AOT 报告需要 Qt >= 6.8、`qmlaotstats`，以及支持 `--dump-aot-stats` 和 `--module-id` 的
+`qmlcachegen`。报告输出到目标生成目录下的 `rules/qt/qmlcachegen` 中。
+`cachegen = false` 或 `only_bytecode = true` 时不会启用统计。
+交叉编译时，可通过 `--qt_host` 提供版本匹配的主机工具。
+
+参阅[规则参考](/zh/api/description/builtin-rules#qt-qml)和
+[开发版示例](https://github.com/xmake-io/xmake/tree/dev/tests/projects/qt/qml_module)。

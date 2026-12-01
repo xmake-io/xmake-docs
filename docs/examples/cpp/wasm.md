@@ -26,3 +26,9 @@ $ xmake run
 ```
 
 Then, follow the output instructions to access `http://localhost:8000` in your browser to run the Wasm program.
+
+## Release optimization in the development version
+
+On the `wasm` platform, `mode.release` and `mode.releasedbg` now default to
+`set_optimize("smallest")`, prioritizing output size. An explicit target optimization
+setting still overrides the mode default, for example `set_optimize("fastest")`.

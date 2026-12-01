@@ -1,5 +1,22 @@
 export const posts = [
   {
+    "title": "Xmake v3.1.3 发布预览，Qt/QML 编译与 C# 程序集支持",
+    "url": "/zh/posts/xmake-update-v3.1.3",
+    "date": {
+      "time": 1796126400000,
+      "string": "December 1, 2026"
+    },
+    "author": "Ruki",
+    "tags": [
+      "xmake",
+      "qt",
+      "qml",
+      "csharp",
+      "modules"
+    ],
+    "excerpt": "<p>Xmake v3.1.3 新增 QML AOT 与类型编译、moc 头文件自动检测、外部 C# 程序集引用，\n以及默认测试选择等功能。</p>\n<p>本次还改进了 C++ Modules 和 Verilator 的增量构建，修复包安装失败后卡死的问题，\n并支持亚秒精度的文件时间戳。</p>\n<p>新的 <code>qt_add_qml_module</code> 将 QML 文件和资源集成到 Qt Quick 应用中：</p>\n"
+  },
+  {
     "title": "Xmake v3.1.2 发布，增量构建改进与 Inno Setup 打包",
     "url": "/zh/posts/xmake-update-v3.1.2",
     "date": {

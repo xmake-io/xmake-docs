@@ -980,3 +980,26 @@ target("test")
     add_files("src/*.ispc")
     add_files("src/*.cpp")
 ```
+
+## qt.qml <Badge type="tip" text="dev" /> {#qt-qml}
+
+通过 `qmlcachegen` 构建 QML 模块，可选启用 `qmltc` 和 `qmlaotstats`。
+推荐使用 `includes("@builtin/qt")` 提供的 `qt_add_qml_module`：
+
+```lua
+includes("@builtin/qt")
+target("app")
+    add_rules("qt.quickapp")
+    add_files("main.cpp")
+    qt_add_qml_module("*.qml", "*.js", "assets/*.svg", {uri = "MyApp"})
+```
+
+辅助接口组合了 `qt.qml`、`qt.qml.resource` 和 `qt.qrc` 规则，其选项对应 `qt.qml.*` 配置，
+包括 `cachegen`、`type_compiler`、`aot_stats` 和 `import`。它不会替代应用需要的 `qt.quickapp` 规则。
+选项、SDK 要求及源代码见 [Qt 示例](/zh/examples/cpp/graphics/qt#qml-modules-and-aot-compilation)。
+
+## Qt moc 头文件检测 <Badge type="tip" text="dev" />
+
+启用默认关闭的 [build.qt.automoc 策略](/zh/api/description/builtin-policies#build-qt-automoc)，
+可从 `add_headerfiles` 中自动选择 moc 输入。`qt.moc` 仍支持显式头文件输入；
+除目标需要收集 QML JSON 的情况外，没有 Qt 元对象宏的文件会跳过 moc。

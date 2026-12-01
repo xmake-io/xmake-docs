@@ -990,3 +990,28 @@ target("test")
     add_files("src/*.ispc")
     add_files("src/*.cpp")
 ```
+
+## qt.qml <Badge type="tip" text="dev" /> {#qt-qml}
+
+Build QML modules with `qmlcachegen` and optional `qmltc`/`qmlaotstats` support.
+Prefer the `qt_add_qml_module` helper from `includes("@builtin/qt")`:
+
+```lua
+includes("@builtin/qt")
+target("app")
+    add_rules("qt.quickapp")
+    add_files("main.cpp")
+    qt_add_qml_module("*.qml", "*.js", "assets/*.svg", {uri = "MyApp"})
+```
+
+The helper composes `qt.qml`, `qt.qml.resource`, and `qt.qrc`. Its options map to
+`qt.qml.*` values, including `cachegen`, `type_compiler`, `aot_stats`, and `import`.
+It does not replace the application's `qt.quickapp` rule.
+See [Qt examples](/examples/cpp/graphics/qt#qml-modules-and-aot-compilation) for the
+option table, SDK requirements and source files.
+
+## Qt moc discovery <Badge type="tip" text="dev" />
+
+Enable the opt-in [build.qt.automoc policy](/api/description/builtin-policies#build-qt-automoc)
+to select moc inputs from `add_headerfiles`. `qt.moc` still supports explicit header inputs
+and skips files without Qt meta-object macros unless the target requires QML JSON collection.

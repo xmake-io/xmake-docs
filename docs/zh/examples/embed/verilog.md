@@ -173,3 +173,18 @@ target("test")
     add_deps("hello")
     add_files("src/*.cpp")
 ```
+
+## Verilator 控制文件 <Badge type="tip" text="dev" />
+
+`verilator.binary`、`verilator.static` 和 `verilator.shared` 规则支持将 `.vlt`
+控制文件与 Verilog/SystemVerilog 源文件一起添加：
+
+```lua
+add_requires("verilator")
+target("simulation")
+    add_rules("verilator.binary")
+    set_toolchains("@verilator")
+    add_files("src/*.sv", "src/sim_main.cpp", "config/*.vlt")
+```
+
+控制文件需要使用合法的 Verilator 配置指令。源文件与控制文件的变化会参与规则的增量构建跟踪。

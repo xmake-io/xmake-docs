@@ -170,3 +170,26 @@ target("app")
 ```lua
 set_values("csharp.properties", "MyCustomProp=value", "AnotherProp=value2")
 ```
+
+## 外部程序集 <Badge type="tip" text="dev" /> {#external-assemblies}
+
+对于不通过 NuGet 分发的预编译托管程序集，可使用 `add_linkdirs` 和 `add_links`：
+
+```lua
+target("app")
+    set_kind("binary")
+    add_files("src/*.cs")
+    add_linkdirs("lib")
+    add_links("MyLib")
+```
+
+存在 `lib/MyLib.dll` 时，Xmake 生成带有 `HintPath` 的 `<Reference Include="MyLib">`。
+没有找到 DLL 时，生成不带提示路径的引用，由 MSBuild 尝试从框架或 GAC 解析；
+这并不意味着任意程序集名称都能在所选目标框架中使用。`add_links` 中的 `.dll` 后缀可省略。
+
+引用信息从当前目标、已启用的 option 及直接关联的 package 收集。
+目标依赖仍单独处理：其他 C# 目标使用 `add_deps`，NuGet 包使用 NuGet 依赖，原生库使用 P/Invoke。
+已解析的 DLL 会参与增量依赖跟踪，vsxmake 也会生成按配置区分的程序集引用，供编辑器使用。
+
+该开发版接口替代尚未发布的 `csharp.references` 配置。
+相关改动见 [#7923](https://github.com/xmake-io/xmake/pull/7923)。

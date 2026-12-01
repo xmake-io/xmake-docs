@@ -173,3 +173,19 @@ target("test")
      add_deps("hello")
      add_files("src/*.cpp")
 ```
+
+## Verilator control files <Badge type="tip" text="dev" />
+
+The `verilator.binary`, `verilator.static`, and `verilator.shared` rules accept `.vlt`
+control files alongside Verilog/SystemVerilog sources:
+
+```lua
+add_requires("verilator")
+target("simulation")
+    add_rules("verilator.binary")
+    set_toolchains("@verilator")
+    add_files("src/*.sv", "src/sim_main.cpp", "config/*.vlt")
+```
+
+The control file must contain valid Verilator configuration directives. Source and
+control-file changes participate in the rule's incremental build tracking.

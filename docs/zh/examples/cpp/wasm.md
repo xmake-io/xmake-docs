@@ -26,3 +26,9 @@ $ xmake run
 ```
 
 然后，根据输出提示，在浏览器中访问 `http://localhost:8000` 即可运行 Wasm 程序。
+
+## 开发版的 release 优化
+
+对于 `wasm` 平台，`mode.release` 和 `mode.releasedbg` 默认使用
+`set_optimize("smallest")`，优先优化输出体积。目标显式设置的优化等级仍优先，
+例如可用 `set_optimize("fastest")` 覆盖模式默认值。

@@ -408,3 +408,32 @@ $ xmake test integration_tests/*
 ```
 
 测试命令在任何测试失败时都会返回非零退出码，这使其适合用于 CI 流水线。
+
+## 默认测试选择 <Badge type="tip" text="dev" /> {#default-test-selection}
+
+默认情况下，`set_default(false)` 只将目标排除在普通构建之外，不会排除它的测试。
+启用 `test.respect_default` 可让不带筛选条件的 `xmake test` 也遵循该设置：
+
+```lua
+set_policy("test.respect_default", true)
+
+target("slow_tests")
+    set_kind("binary")
+    set_default(false)
+    add_files("tests/slow.cpp")
+    add_tests("default")
+    add_tests("smoke", {default = true})
+```
+
+此时，直接执行 `xmake test` 会跳过 `slow_tests/default`，但仍运行 `slow_tests/smoke`。
+测试级的 `default` 显式配置优先于目标的默认设置。
+
+```sh
+xmake test --all
+xmake test -a
+xmake test slow_tests/default
+xmake test --group=integration
+```
+
+`--all` 会包含非默认测试；显式名称和组筛选也会绕过默认选择。
+该策略需要主动开启，现有项目无需修改。

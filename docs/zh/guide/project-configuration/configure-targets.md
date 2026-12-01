@@ -555,3 +555,16 @@ target("old")
 - 目标实例接口：[目标实例 API](/zh/api/scripts/target-instance)
 - 内置规则参考：[内置规则](/zh/api/description/builtin-rules)
 
+## vsxmake 的文件级语言标准 <Badge type="tip" text="dev" />
+
+文件独立配置的语言标准也会导出到 vsxmake 工程中，供编辑器使用：
+
+```lua
+target("app")
+    set_kind("binary")
+    add_files("src/*.cpp")
+    add_files("src/new_feature.cpp", {languages = "c++20"})
+```
+
+文件级配置会覆盖该文件使用的目标默认语言标准。生成的 Visual Studio 工程会按语言写入
+`LanguageStandard` 或 `LanguageStandard_C`。

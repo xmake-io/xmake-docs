@@ -765,6 +765,23 @@ set_policy("build.c++.modules.non_cascading_changes", true)
 set_policy("build.c++.modules.hide_dependencies", true)
 ```
 
+## build.qt.automoc <Badge type="tip" text="dev" /> {#build-qt-automoc}
+
+从 Qt 目标的 `add_headerfiles` 中自动选择需要 moc 的头文件，默认关闭。
+支持源文件与头文件同名匹配，以及传递的本地包含关系；不递归扫描包的头文件树。
+通过 `add_files` 显式添加 moc 头文件的用法保持兼容。
+
+```lua
+target("app")
+    add_rules("qt.widgetapp")
+    set_policy("build.qt.automoc", true)
+    add_files("src/*.cpp")
+    add_headerfiles("src/*.h")
+    add_includedirs("src")
+```
+
+参阅 [Qt 示例](/zh/examples/cpp/graphics/qt)。
+
 ## build.c++.modules.two_phases <Badge type="tip" text="v3.0.5" />
 
 如果编译器支持，启用两阶段编译，默认启用。
@@ -822,6 +839,13 @@ set_policy("build.progress_show_target", false)
 
 ```lua
 set_policy("install.strip_packagelibs", false)
+```
+
+开发版也会正确应用目标级策略，例如：
+
+```lua
+target("app")
+    set_policy("install.strip_packagelibs", false)
 ```
 
 ## platform.longpaths <Badge type="tip" text="v2.6.9" />
@@ -932,6 +956,24 @@ set_policy("package.merge_staticlibs", true)
 ```lua
 set_policy("package.build.ccache", true)
 ```
+
+## test.respect_default <Badge type="tip" text="dev" /> {#test-respect-default}
+
+使目标的 `set_default(false)` 同时影响不带筛选条件的 `xmake test`。
+默认关闭，保持原有的目标选择行为。测试级的
+`add_tests(..., {default = true/false})` 显式配置优先。
+
+```lua
+set_policy("test.respect_default", true)
+target("slow_tests")
+    set_kind("binary")
+    set_default(false)
+    add_files("tests/slow.cpp")
+    add_tests("default")
+```
+
+使用 `xmake test -a`/`--all`、显式测试名称或 `--group` 可运行非默认测试。
+参阅[运行测试](/zh/guide/basic-commands/run-tests#default-test-selection)。
 
 ## test.stop_on_first_failure <Badge type="tip" text="v2.8.5" />
 

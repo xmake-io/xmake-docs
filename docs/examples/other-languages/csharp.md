@@ -170,3 +170,29 @@ target("app")
 ```lua
 set_values("csharp.properties", "MyCustomProp=value", "AnotherProp=value2")
 ```
+
+## External assemblies <Badge type="tip" text="dev" /> {#external-assemblies}
+
+Use `add_linkdirs` and `add_links` for prebuilt managed assemblies outside NuGet:
+
+```lua
+target("app")
+    set_kind("binary")
+    add_files("src/*.cs")
+    add_linkdirs("lib")
+    add_links("MyLib")
+```
+
+Given `lib/MyLib.dll`, Xmake emits a `<Reference Include="MyLib">` with a `HintPath`.
+If no matching DLL is found, it emits the reference without a hint so MSBuild can try
+framework/GAC resolution; this does not guarantee that an arbitrary name is available
+for the selected target framework. A `.dll` suffix in `add_links` is optional.
+
+Values from the target itself, its enabled options and directly attached packages are
+collected. Target dependencies remain separate: use `add_deps` for other C# targets,
+NuGet requirements for NuGet packages, and P/Invoke for native libraries.
+Resolved DLLs participate in incremental dependency tracking, and vsxmake receives
+per-configuration reference items for editor support.
+
+This development interface replaces the unreleased `csharp.references` setting.
+See [#7923](https://github.com/xmake-io/xmake/pull/7923).

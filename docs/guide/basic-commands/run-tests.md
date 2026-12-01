@@ -408,3 +408,32 @@ $ xmake test integration_tests/*
 ```
 
 The test command will return a non-zero exit code if any tests fail, making it suitable for CI pipelines.
+
+## Default test selection <Badge type="tip" text="dev" /> {#default-test-selection}
+
+By default, `set_default(false)` excludes a target from ordinary builds but does not
+exclude its tests. Enable `test.respect_default` to make plain `xmake test` follow it:
+
+```lua
+set_policy("test.respect_default", true)
+
+target("slow_tests")
+    set_kind("binary")
+    set_default(false)
+    add_files("tests/slow.cpp")
+    add_tests("default")
+    add_tests("smoke", {default = true})
+```
+
+Here, a plain `xmake test` skips `slow_tests/default` but still runs `slow_tests/smoke`.
+An explicit test-level `default` setting takes precedence over the target's default.
+
+```sh
+xmake test --all
+xmake test -a
+xmake test slow_tests/default
+xmake test --group=integration
+```
+
+`--all` includes non-default tests. Explicit names and group filters also bypass default
+selection. The policy is opt-in; existing projects need no changes.
