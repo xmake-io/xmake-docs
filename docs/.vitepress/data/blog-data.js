@@ -1,6 +1,6 @@
 export const posts = [
   {
-    "title": "Xmake v3.1.3 Release Preview, Qt/QML Compilation and C# Assembly Support",
+    "title": "Xmake v3.1.3 Release, Qt/QML Compilation and C# Assembly Support",
     "url": "/posts/xmake-update-v3.1.3",
     "date": {
       "time": 1796126400000,

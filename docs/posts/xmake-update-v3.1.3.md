@@ -1,5 +1,5 @@
 ---
-title: Xmake v3.1.3 Release Preview, Qt/QML Compilation and C# Assembly Support
+title: Xmake v3.1.3 Release, Qt/QML Compilation and C# Assembly Support
 tags: [xmake, qt, qml, csharp, modules]
 date: 2026-12-01
 author: Ruki

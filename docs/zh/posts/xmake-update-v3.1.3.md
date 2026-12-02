@@ -1,5 +1,5 @@
 ---
-title: Xmake v3.1.3 发布预览，Qt/QML 编译与 C# 程序集支持
+title: Xmake v3.1.3 发布，Qt/QML 编译与 C# 程序集支持
 tags: [xmake, qt, qml, csharp, modules]
 date: 2026-12-01
 author: Ruki

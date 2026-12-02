@@ -1,6 +1,6 @@
 export const posts = [
   {
-    "title": "Xmake v3.1.3 发布预览，Qt/QML 编译与 C# 程序集支持",
+    "title": "Xmake v3.1.3 发布，Qt/QML 编译与 C# 程序集支持",
     "url": "/zh/posts/xmake-update-v3.1.3",
     "date": {
       "time": 1796126400000,
