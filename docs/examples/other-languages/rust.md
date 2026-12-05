@@ -10,7 +10,7 @@ $ xmake create -l rust -t console test
 
 For more examples, see: [Rust Examples](https://github.com/xmake-io/xmake/tree/master/tests/projects/rust)
 
-## Add cargo package dependences
+## Add cargo package dependencies
 
 example: https://github.com/xmake-io/xmake/tree/dev/tests/projects/rust/cargo_deps
 
