@@ -98,12 +98,11 @@ addon("esp32-devel")
     add_deps("serial-tools")
 ```
 
-## Addons vs plugins vs packages
+## Addons vs packages
 
 | | Installed with | Lives in | Extends |
 | --- | --- | --- | --- |
 | Package | `add_requires` / `xrepo install` | `~/.xmake/packages` | your **program** (libs, headers, tools) |
-| Plugin (legacy) | `xmake plugin --install` | `~/.xmake/plugins` | xmake, commands only |
 | Addon | `xmake addon --install` / `add_addons` | `~/.xmake/addons` | xmake, all payload kinds |
 
 An addon is distributed as a package with `set_kind("addon")`, so it reuses the whole

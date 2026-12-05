@@ -84,12 +84,11 @@ addon("esp32-devel")
     add_deps("serial-tools")
 ```
 
-## Addon、插件和包的区别
+## Addon 和包的区别
 
 | | 安装方式 | 安装位置 | 扩展的是 |
 | --- | --- | --- | --- |
 | 包 | `add_requires` / `xrepo install` | `~/.xmake/packages` | 你的**程序**（库、头文件、工具） |
-| 插件（旧） | `xmake plugin --install` | `~/.xmake/plugins` | xmake，仅命令 |
 | Addon | `xmake addon --install` / `add_addons` | `~/.xmake/addons` | xmake，所有扩展类型 |
 
 Addon 以 `set_kind("addon")` 的包形式分发，所以完整复用了包的基础设施：仓库、版本、sha256 校验、依赖关系和 `xrepo` 的下载逻辑。

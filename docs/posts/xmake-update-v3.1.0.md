@@ -1,102 +1,14 @@
 ---
-title: Xmake v3.1.0 Released, Plugin Distribution and Binary Asset Transform
-tags: [xmake, plugin, xrepo, bin2c, bin2obj, alignof, xpack, gcc]
+title: Xmake v3.1.0 Released, Binary Asset Transform and alignof Detection
+tags: [xmake, xrepo, bin2c, bin2obj, alignof, xpack, gcc]
 date: 2026-08-08
 author: Ruki
 outline: deep
 ---
 
-In this release, we reworked the `xmake plugin` manager. Plugins can now be installed from repositories such as xmake-repo just like packages, and also from git urls and local directories, with a unified listing of built-in, installed and available plugins.
-
-Additionally, we added `check_alignof` / `configvar_check_alignof` type alignment detection, a `transform` config for the `utils.bin2c` / `utils.bin2obj` rules to preprocess embedded binary assets, a new `batchcmds:call` interface, unified `--format=json` output for `xmake show`, multiple target names for `build` / `clean` / `install` and friends, builtin-variable expansion in xpack install file lists, and gcc-16 toolchain support.
+In this release, we added `check_alignof` / `configvar_check_alignof` type alignment detection, a `transform` config for the `utils.bin2c` / `utils.bin2obj` rules to preprocess embedded binary assets, a new `batchcmds:call` interface, unified `--format=json` output for `xmake show`, multiple target names for `build` / `clean` / `install` and friends, builtin-variable expansion in xpack install file lists, and gcc-16 toolchain support.
 
 ## New Features
-
-### Reworked Plugin Manager and Repository Distribution
-
-Distributing an xmake plugin used to mean asking users to copy the plugin directory into `~/.xmake/plugins/` by hand, or to clone the repository themselves. In this release we rewrote the `xmake plugin` command: installing, removing and listing plugins now all go through a single entry point, and the installation reuses xmake's package installation flow.
-
-#### Installing plugins from repositories
-
-Plugins are described as packages in a repository, using the same directory layout as packages, i.e. `<repodir>/plugins/<first-letter>/<name>/xmake.lua`:
-
-```lua
--- plugins/h/hello/xmake.lua
-package("hello")
-    set_kind("plugin")
-    set_description("say hello from hello")
-    set_sourcedir(path.join(os.scriptdir(), "src"))
-```
-
-The `src` directory holds the plugin implementation itself, i.e. the familiar `xmake.lua` + `main.lua` pair:
-
-```lua
--- plugins/h/hello/src/xmake.lua
-task("hello")
-    set_category("plugin")
-    on_run("main")
-    set_menu {usage = "xmake hello", description = "say hello"}
-```
-
-```lua
--- plugins/h/hello/src/main.lua
-function main()
-    print("hello xmake!")
-end
-```
-
-For plugins whose sources live directly in the repository, `on_install` can be omitted — xmake copies the plugin directory into `~/.xmake/plugins/<name>` by default. And since a plugin is really just a package of the `plugin` kind, it also gets all the usual package capabilities: `add_urls`, `add_versions`, `add_deps`, custom `on_install` / `on_test`, and so on.
-
-To install, just pass the plugin name and xmake will look it up across all configured repositories:
-
-```bash
-$ xmake plugin --install hello
-```
-
-Or specify explicitly which repository to install from:
-
-```bash
-$ xmake plugin --install xmake-repo@hello
-```
-
-#### Installing from git urls and local directories
-
-Besides repositories, `--install` also accepts git urls, with a `github:` shortcut and an optional `#branch` suffix:
-
-```bash
-$ xmake plugin --install https://github.com/myrepo/hello-world
-$ xmake plugin --install github:myrepo/hello-world
-$ xmake plugin --install github:myrepo/hello-world#dev
-```
-
-And when developing a plugin locally, just pass its directory:
-
-```bash
-$ xmake plugin --install /tmp/my-plugin
-```
-
-#### Listing, removing and clearing
-
-`xmake plugin --list` now groups built-in plugins, installed plugins, and plugins that are available in repositories but not installed yet, each with its description:
-
-```bash
-$ xmake plugin --list
-the built-in plugins:
-  project        Generate the project file.
-  pack           Pack binary installation packages.
-  ...
-the installed plugins:
-  hello          say hello from hello
-available in configured repositories:
-  world          say hello from world (run xmake plugin --install world to install)
-```
-
-Removing and clearing:
-
-```bash
-$ xmake plugin --remove hello
-$ xmake plugin --clear
-```
 
 ### alignof Type Alignment Detection
 
@@ -285,7 +197,6 @@ This fallback is only enabled for package files, resource files and patch files,
 * [#7607](https://github.com/xmake-io/xmake/pull/7607): Support passing multiple target names to `build` / `clean` and other commands
 * [#7634](https://github.com/xmake-io/xmake/pull/7634): Add filter support for xpack
 * [#7654](https://github.com/xmake-io/xmake/pull/7654): Add `batchcmds:call` and lua-file transform support for `bin2obj` / `bin2c`
-* [#7680](https://github.com/xmake-io/xmake/pull/7680): Rework `xmake plugin` to install plugins from repositories (`repo@name` or name), git urls (`github:user/repo[#branch]`) and local directories using the packages-style `plugins/<first-letter>/<name>` layout, and list built-in / installed / available plugins with their descriptions
 * Add gcc-16 toolchain support
 
 ### Changes
@@ -307,7 +218,6 @@ This fallback is only enabled for package files, resource files and patch files,
 * [#7666](https://github.com/xmake-io/xmake/pull/7666): Improve vcpkg package discovery
 * [#7672](https://github.com/xmake-io/xmake/pull/7672): Add fallback download support
 * [#7688](https://github.com/xmake-io/xmake/pull/7688): Improve static libc++ runtime links for clang
-* [#7689](https://github.com/xmake-io/xmake/pull/7689): Rewrite `xmake plugin --install` to install plugins from xmake-repo as `plugin` kind packages, reusing the package installation flow
 * [#7693](https://github.com/xmake-io/xmake/pull/7693): Replace the deprecated tbox interfaces
 * Improve elf rpath cleaning and package path handling
 * Add xcodebuild detection

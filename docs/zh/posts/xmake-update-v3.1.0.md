@@ -1,102 +1,14 @@
 ---
-title: Xmake v3.1.0 发布，插件仓库分发，二进制资源转换与 alignof 检测
-tags: [xmake, plugin, xrepo, bin2c, bin2obj, alignof, xpack, gcc]
+title: Xmake v3.1.0 发布，二进制资源转换与 alignof 检测
+tags: [xmake, xrepo, bin2c, bin2obj, alignof, xpack, gcc]
 date: 2026-08-08
 author: Ruki
 outline: deep
 ---
 
-在此版本中，我们重构了 `xmake plugin` 插件管理器，插件现在可以像包一样，从 xmake-repo 这样的仓库中安装，也支持从 git 地址和本地目录安装，并且能够列出内置、已安装以及仓库中可用的所有插件。
-
-此外，我们还新增了 `check_alignof` / `configvar_check_alignof` 类型对齐检测，为 `utils.bin2c` / `utils.bin2obj` 规则添加了二进制资源的 transform 支持，新增了 `batchcmds:call` 接口，`xmake show` 支持统一的 `--format=json` 输出，`build` / `clean` / `install` 等命令支持一次传入多个目标名，xpack 的安装文件列表支持内置变量，以及 gcc-16 工具链支持。
+在此版本中，我们还新增了 `check_alignof` / `configvar_check_alignof` 类型对齐检测，为 `utils.bin2c` / `utils.bin2obj` 规则添加了二进制资源的 transform 支持，新增了 `batchcmds:call` 接口，`xmake show` 支持统一的 `--format=json` 输出，`build` / `clean` / `install` 等命令支持一次传入多个目标名，xpack 的安装文件列表支持内置变量，以及 gcc-16 工具链支持。
 
 ## 新特性介绍
-
-### 全新的插件管理与仓库分发
-
-以前想要分发一个 xmake 插件，只能让用户手动把插件目录拷贝到 `~/.xmake/plugins/` 下，或者自己去 clone 仓库。这个版本我们重写了 `xmake plugin` 命令，插件的安装、删除、列举现在都有了统一的入口，并且完全复用了 xmake 的包安装流程。
-
-#### 从仓库安装插件
-
-插件在仓库中以包的形式描述，采用和 packages 一致的目录布局，即 `<repodir>/plugins/<首字母>/<插件名>/xmake.lua`：
-
-```lua
--- plugins/h/hello/xmake.lua
-package("hello")
-    set_kind("plugin")
-    set_description("say hello from hello")
-    set_sourcedir(path.join(os.scriptdir(), "src"))
-```
-
-其中 `src` 目录里就是插件本身的实现，也就是我们熟悉的 `xmake.lua` + `main.lua`：
-
-```lua
--- plugins/h/hello/src/xmake.lua
-task("hello")
-    set_category("plugin")
-    on_run("main")
-    set_menu {usage = "xmake hello", description = "say hello"}
-```
-
-```lua
--- plugins/h/hello/src/main.lua
-function main()
-    print("hello xmake!")
-end
-```
-
-对于这种源码直接内置在仓库里的插件，`on_install` 是可以省略的，xmake 会默认把插件目录整个拷贝到 `~/.xmake/plugins/<插件名>` 下。当然，因为它本质上就是一个 `plugin` 类型的包，所以 `add_urls`、`add_versions`、`add_deps`、自定义 `on_install` / `on_test` 这些包的能力它同样都有。
-
-安装的时候，可以直接指定插件名，xmake 会在所有已配置的仓库中查找：
-
-```bash
-$ xmake plugin --install hello
-```
-
-也可以显式指定从哪个仓库安装：
-
-```bash
-$ xmake plugin --install xmake-repo@hello
-```
-
-#### 从 git 地址和本地目录安装
-
-除了仓库，`--install` 也支持直接从 git 地址安装，并且提供了 `github:` 简写，还可以用 `#` 指定分支：
-
-```bash
-$ xmake plugin --install https://github.com/myrepo/hello-world
-$ xmake plugin --install github:myrepo/hello-world
-$ xmake plugin --install github:myrepo/hello-world#dev
-```
-
-本地开发调试插件时，直接给一个目录即可：
-
-```bash
-$ xmake plugin --install /tmp/my-plugin
-```
-
-#### 列举、删除与清理
-
-`xmake plugin --list` 现在会把内置插件、已安装插件，以及仓库中可安装但尚未安装的插件分组列出，并且带上各自的描述：
-
-```bash
-$ xmake plugin --list
-the built-in plugins:
-  project        Generate the project file.
-  pack           Pack binary installation packages.
-  ...
-the installed plugins:
-  hello          say hello from hello
-available in configured repositories:
-  world          say hello from world (run xmake plugin --install world to install)
-```
-
-删除和清理：
-
-```bash
-$ xmake plugin --remove hello
-$ xmake plugin --clear
-```
 
 ### alignof 类型对齐检测
 
@@ -285,7 +197,6 @@ warning: download failed due to ssl certificate verification, retrying with ssl 
 * [#7607](https://github.com/xmake-io/xmake/pull/7607): 支持给 `build` / `clean` 等命令传递多个目标名
 * [#7634](https://github.com/xmake-io/xmake/pull/7634): 为 xpack 添加过滤器支持
 * [#7654](https://github.com/xmake-io/xmake/pull/7654): 为 `bin2obj` / `bin2c` 添加 `batchcmds:call` 和 lua 文件 transform 支持
-* [#7680](https://github.com/xmake-io/xmake/pull/7680): 重构 `xmake plugin`，支持从仓库（`repo@name` 或名称）、git 地址（`github:user/repo[#branch]`）以及本地目录安装插件，仓库中的插件采用与 packages 相同的 `plugins/<首字母>/<名称>` 布局，并列出内置、已安装和仓库中可安装的插件及其描述
 * 添加 gcc-16 工具链支持
 
 ### 改进
@@ -307,7 +218,6 @@ warning: download failed due to ssl certificate verification, retrying with ssl 
 * [#7666](https://github.com/xmake-io/xmake/pull/7666): 改进 vcpkg 包查找
 * [#7672](https://github.com/xmake-io/xmake/pull/7672): 添加下载失败回退支持
 * [#7688](https://github.com/xmake-io/xmake/pull/7688): 改进 clang 的静态 libc++ 运行时链接
-* [#7689](https://github.com/xmake-io/xmake/pull/7689): 重写 `xmake plugin --install`，将插件作为 `plugin` 类型的包从 xmake-repo 安装，复用包安装流程
 * [#7693](https://github.com/xmake-io/xmake/pull/7693): 替换 tbox 中已废弃的接口
 * 改进 elf rpath 清理和包路径处理
 * 添加 xcodebuild 检测

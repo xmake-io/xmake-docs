@@ -6,8 +6,7 @@ author: Ruki
 outline: deep
 ---
 
-The headline of this cycle is **addons**. v3.1.0 reworked `xmake plugin` so that plugins
-could be distributed like packages; addons take that idea to its conclusion: an addon can
+The headline of this cycle is **addons**. An addon can
 carry not only a plugin, but rules, toolchains, project templates, lua modules and includes
 files — a complete development kit, installed with one command, or declared by a project and
 installed automatically.
