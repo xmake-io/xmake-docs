@@ -150,6 +150,80 @@ target:kind()
 
 对应 `set_kind` 描述域接口设置。目标类型主要有：binary, static, shared, phony, object, headeronly。
 
+## target:dep
+
+按名称获取依赖的项目目标。返回目标实例，找不到时返回 `nil`。请在 `after_load()` 或更晚的回调中调用；`on_load()` 中的目标依赖图尚未就绪。
+
+#### 函数原型
+
+::: tip API
+```lua
+target:dep(name: <string>)
+```
+:::
+
+#### 用法说明
+
+对于声明了 `add_deps("helper")` 的目标：
+
+```lua
+after_load(function (target)
+    local helper = target:dep("helper")
+    if helper then
+        print(helper:name())
+    end
+end)
+```
+
+## target:deps
+
+获取目标依赖表，以目标名称为键。与 [target:dep](#target-dep) 一样，请在 `after_load()` 或更晚的回调中调用。表中是项目目标，不是通过 `add_packages()` 添加的包。
+
+#### 函数原型
+
+::: tip API
+```lua
+target:deps()
+```
+:::
+
+## target:pkg
+
+获取通过 `add_packages()` 关联到当前目标的已启用包。返回[包实例](/zh/api/scripts/package-instance)；当前目标没有同名的已启用包时返回 `nil`。
+
+#### 函数原型
+
+::: tip API
+```lua
+target:pkg(name: <string>, opt: <table, optional>)
+```
+:::
+
+#### 用法说明
+
+对于声明了 `add_packages("localdemo")` 的目标：
+
+```lua
+after_load(function (target)
+    local pkg = target:pkg("localdemo")
+    if pkg then
+        print(pkg:installdir())
+    end
+end)
+```
+
+## target:pkgs
+
+获取当前目标的已启用包，以包名为键。`target:pkg()` 和 `target:pkgs()` 默认查询当前目标自身使用的包（private 和 public）。传入 `{interface = true}` 可查询提供给其他依赖目标的包（interface 和 public），传入 `{public = true}` 则查询这三类包。
+
+#### 函数原型
+
+::: tip API
+```lua
+target:pkgs(opt: <table, optional>)
+```
+:::
+
 ## target:is_plat
 
 - 当前平台是否是给定平台之一
