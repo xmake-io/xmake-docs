@@ -54,16 +54,16 @@ Here we briefly introduce the processing mechanism of the entire dependency pack
 
 ## Semantic Version Settings
 
-Xmake's dependency package management fully supports semantic version selection, for example: "~1.6.1". For a detailed description of the semantic version, see: [https://semver.org/](https://semver.org/)
+[Semantic Versioning](https://semver.org/) defines how versions such as `1.6.1` are written and compared. The range operators accepted by `add_requires` are not part of that specification. For example, among stable releases, `~1.6.1` matches `>=1.6.1 <1.7.0`.
 
-Some semantic versions are written:
+Examples of version ranges:
 
 ```lua
 add_requires("tbox 1.6.*", "pcre 1.3.x", "libpng ^1.18")
 add_requires("libpng ~1.16", "zlib 1.1.2 || >=1.2.11 <1.3.0")
 ```
 
-The semantic version parser currently used by xmake is the [sv](https://github.com/uael/sv) library contributed by [uael](https://github.com/uael), which also has a description of the version. For detailed instructions, please refer to the following: [Version Description](https://github.com/uael/sv#versions)
+For more examples, see the [range syntax supported by the sv parser](https://github.com/uael/sv#ranges) used by Xmake.
 
 Of course, if we have no special requirements for the current version of the dependency package, then we can write directly:
 
