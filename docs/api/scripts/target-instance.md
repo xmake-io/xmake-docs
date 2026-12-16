@@ -148,6 +148,80 @@ No parameters required for this function.
 
 Corresponding to `set_kind` description domain interface settings. The main target types are: binary, static, shared, phony, object, headeronly.
 
+## target:dep
+
+Get a project target dependency by name. Returns the target instance, or `nil` if no dependency matches. Use this in `after_load()` or a later callback; the dependency graph is not ready in `on_load()`.
+
+#### Function Prototype
+
+::: tip API
+```lua
+target:dep(name: <string>)
+```
+:::
+
+#### Usage
+
+For a target that declares `add_deps("helper")`:
+
+```lua
+after_load(function (target)
+    local helper = target:dep("helper")
+    if helper then
+        print(helper:name())
+    end
+end)
+```
+
+## target:deps
+
+Get the project's target dependencies as a table keyed by target name. Like [target:dep](#target-dep), this requires `after_load()` or a later callback. These are project targets, not packages from `add_packages()`.
+
+#### Function Prototype
+
+::: tip API
+```lua
+target:deps()
+```
+:::
+
+## target:pkg
+
+Get an enabled package attached to this target with `add_packages()`. Returns a [package instance](/api/scripts/package-instance), or `nil` if the name does not match an enabled package on this target.
+
+#### Function Prototype
+
+::: tip API
+```lua
+target:pkg(name: <string>, opt: <table, optional>)
+```
+:::
+
+#### Usage
+
+For a target that declares `add_packages("localdemo")`:
+
+```lua
+after_load(function (target)
+    local pkg = target:pkg("localdemo")
+    if pkg then
+        print(pkg:installdir())
+    end
+end)
+```
+
+## target:pkgs
+
+Get the enabled packages on this target as a table keyed by package name. By default, `target:pkg()` and `target:pkgs()` see the packages used by the target itself (private and public). Use `{interface = true}` to see the packages exposed to dependents (interface and public), or `{public = true}` to see all three kinds.
+
+#### Function Prototype
+
+::: tip API
+```lua
+target:pkgs(opt: <table, optional>)
+```
+:::
+
 ## target:is_plat
 
 - Whether the current platform is one of the given platforms
