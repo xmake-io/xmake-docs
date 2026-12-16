@@ -9,7 +9,7 @@ outline: deep
 该功能在 2.2.2 版本后已初步支持，用法上更加简单，只需设置对应的依赖包即可，例如：
 
 ```lua
-add_requires("tbox 1.6.*", "libpng ~1.16", "zlib")
+add_requires("tbox 1.6.*", "libpng 1.16.*", "zlib")
 
 target("test")
     set_kind("binary")
@@ -35,7 +35,7 @@ xmake 会去远程拉取相关源码包，然后自动编译安装，最后编�
 
 ## 目前支持的特性
 
-* 语义版本支持，例如：">= 1.1.0 < 1.2"、"~1.6"、"1.2.x"、"1.*"
+* 语义版本支持，例如：">= 1.1.0 < 1.2"、"1.2.x"、"1.*"
 * 提供官方包仓库、自建私有仓库、项目内置仓库等多仓库管理支持
 * 跨平台包编译集成支持（不同平台、不同架构的包可同时安装，快速切换使用）
 * debug 依赖包支持，实现源码调试
@@ -81,16 +81,16 @@ $ xmake
 
 ## 语义版本设置
 
-xmake 的依赖包管理完全支持语义版本选择，例如："~1.6.1"，关于语义版本的具体描述见：[https://semver.org/](https://semver.org/)
+[语义化版本规范](https://semver.org/) 定义了 `1.6.1` 这样的版本号的格式和比较规则，但不规定 `add_requires` 支持的版本范围运算符。
 
-一些语义版本写法：
+版本范围示例：
 
 ```lua
 add_requires("tbox 1.6.*", "pcre 1.3.x", "libpng ^1.18")
-add_requires("libpng ~1.16", "zlib 1.1.2 || >=1.2.11 <1.3.0")
+add_requires("libpng 1.16.*", "zlib 1.1.2 || >=1.2.11 <1.3.0")
 ```
 
-当前 xmake 使用的语义版本解析器是 [uael](https://github.com/uael) 贡献的 [sv](https://github.com/uael/sv) 库，里面也有对版本描述写法的详细说明，可参考：[版本描述说明](https://github.com/uael/sv#versions)
+更多版本范围的写法请参阅 Xmake 使用的 [sv 解析器的版本范围说明](https://github.com/uael/sv#ranges)。
 
 当然，如果我们对当前的依赖包的版本没有特殊要求，可以直接这样写：
 

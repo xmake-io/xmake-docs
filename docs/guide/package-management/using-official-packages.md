@@ -9,7 +9,7 @@ outline: deep
 This has been initially supported after version 2.2.2. The usage is much simpler; just set the corresponding dependency package, for example:
 
 ```lua
-add_requires("tbox 1.6.*", "libpng ~1.16", "zlib")
+add_requires("tbox 1.6.*", "libpng 1.16.*", "zlib")
 
 target("test")
     set_kind("binary")
@@ -35,7 +35,7 @@ For more information and progress on package dependency management see the relat
 
 ## Currently Supported Features
 
-* Semantic version support, for example: ">= 1.1.0 < 1.2", "~1.6", "1.2.x", "1.*"
+* Semantic version support, for example: ">= 1.1.0 < 1.2", "1.2.x", "1.*"
 * Provide multi-repository management support such as official package repository, self-built private repository, project built-in repository, etc.
 * Cross-platform package compilation integration support (packages of different platforms and different architectures can be installed at the same time, fast switching and use)
 * Debug dependency package support, source code debugging
@@ -54,16 +54,16 @@ Here we briefly introduce the processing mechanism of the entire dependency pack
 
 ## Semantic Version Settings
 
-Xmake's dependency package management fully supports semantic version selection, for example: "~1.6.1". For a detailed description of the semantic version, see: [https://semver.org/](https://semver.org/)
+[Semantic Versioning](https://semver.org/) defines how versions such as `1.6.1` are written and compared. The range operators accepted by `add_requires` are not part of that specification.
 
-Some semantic versions are written:
+Examples of version ranges:
 
 ```lua
 add_requires("tbox 1.6.*", "pcre 1.3.x", "libpng ^1.18")
-add_requires("libpng ~1.16", "zlib 1.1.2 || >=1.2.11 <1.3.0")
+add_requires("libpng 1.16.*", "zlib 1.1.2 || >=1.2.11 <1.3.0")
 ```
 
-The semantic version parser currently used by xmake is the [sv](https://github.com/uael/sv) library contributed by [uael](https://github.com/uael), which also has a description of the version. For detailed instructions, please refer to the following: [Version Description](https://github.com/uael/sv#versions)
+For more examples, see the [range syntax supported by the sv parser](https://github.com/uael/sv#ranges) used by Xmake.
 
 Of course, if we have no special requirements for the current version of the dependency package, then we can write directly:
 

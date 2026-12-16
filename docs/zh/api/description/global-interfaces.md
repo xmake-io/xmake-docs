@@ -547,16 +547,16 @@ add_requires(packages: <string|array>, ..., {
 
 #### 用法说明
 
-xmake的依赖包管理是完全支持语义版本选择的，例如："~1.6.1"，对于语义版本的具体描述见：[https://semver.org/](https://semver.org/)
+[语义化版本规范](https://semver.org/) 定义了 `1.6.1` 这样的版本号的格式和比较规则，但不规定 `add_requires` 支持的版本范围运算符。
 
 #### 语义版本
 
 ```lua
 add_requires("tbox 1.6.*", "pcre 8.x", "libpng ^1.18")
-add_requires("libpng ~1.16", "zlib 1.1.2 || >=1.2.11 <1.3.0")
+add_requires("libpng 1.16.*", "zlib 1.1.2 || >=1.2.11 <1.3.0")
 ```
 
-目前xmake使用的语义版本解析器是[uael](https://github.com/uael)贡献的[sv](https://github.com/uael/sv)库，里面也有对版本描述写法的详细说明，可以参考下：[版本描述说明](https://github.com/uael/sv#versions)
+更多版本范围的写法请参阅 Xmake 使用的 [sv 解析器的版本范围说明](https://github.com/uael/sv#ranges)。
 
 #### 最近版本
 
