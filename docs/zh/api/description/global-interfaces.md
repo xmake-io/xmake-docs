@@ -547,13 +547,13 @@ add_requires(packages: <string|array>, ..., {
 
 #### 用法说明
 
-[语义化版本规范](https://semver.org/) 定义了 `1.6.1` 这样的版本号的格式和比较规则，但不规定 `add_requires` 支持的版本范围运算符。例如，对于正式发布的版本，`~1.6.1` 等价于 `>=1.6.1 <1.7.0`。
+[语义化版本规范](https://semver.org/) 定义了 `1.6.1` 这样的版本号的格式和比较规则，但不规定 `add_requires` 支持的版本范围运算符。
 
 #### 语义版本
 
 ```lua
 add_requires("tbox 1.6.*", "pcre 8.x", "libpng ^1.18")
-add_requires("libpng ~1.16", "zlib 1.1.2 || >=1.2.11 <1.3.0")
+add_requires("libpng 1.16.*", "zlib 1.1.2 || >=1.2.11 <1.3.0")
 ```
 
 更多版本范围的写法请参阅 Xmake 使用的 [sv 解析器的版本范围说明](https://github.com/uael/sv#ranges)。

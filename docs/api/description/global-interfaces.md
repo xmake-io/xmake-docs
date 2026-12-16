@@ -549,13 +549,13 @@ add_requires(packages: <string|array>, ..., {
 
 #### Usage
 
-[Semantic Versioning](https://semver.org/) defines how versions such as `1.6.1` are written and compared. The range operators accepted by `add_requires` are not part of that specification. For example, among stable releases, `~1.6.1` matches `>=1.6.1 <1.7.0`.
+[Semantic Versioning](https://semver.org/) defines how versions such as `1.6.1` are written and compared. The range operators accepted by `add_requires` are not part of that specification.
 
 #### Semantic version
 
 ```lua
 add_requires("tbox 1.6.*", "pcre 8.x", "libpng ^1.18")
-add_requires("libpng ~1.16", "zlib 1.1.2 || >=1.2.11 <1.3.0")
+add_requires("libpng 1.16.*", "zlib 1.1.2 || >=1.2.11 <1.3.0")
 ```
 
 For more examples, see the [range syntax supported by the sv parser](https://github.com/uael/sv#ranges) used by Xmake.
