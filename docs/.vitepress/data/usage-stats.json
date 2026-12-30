@@ -1,6 +1,6 @@
 {
   "source": "xmake-io/xmake-stats",
-  "updatedAt": "2026-12-29T12:53:48.032Z",
+  "updatedAt": "2026-12-30T11:59:44.428Z",
   "days": [
     {
       "date": "2026-10-15",
@@ -376,6 +376,11 @@
       "date": "2026-12-28",
       "clones": 23191,
       "uniques": 2613
+    },
+    {
+      "date": "2026-12-29",
+      "clones": 18659,
+      "uniques": 2678
     }
   ]
 }
